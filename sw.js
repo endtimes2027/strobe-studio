@@ -1,4 +1,4 @@
-const CACHE='strobe-studio-v1.6.0-alpha1.1';
+const CACHE='strobe-studio-v1.6.2';
 const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('strobe-studio-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
